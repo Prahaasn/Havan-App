@@ -33,8 +33,8 @@ export const lightTheme: Theme = {
   isDark: false,
 };
 
-// Default theme is light (clean, modern iOS style)
-export const theme = lightTheme;
+// Default theme is dark (with neon accents)
+export const theme = darkTheme;
 
 // Export all
 export { colors, lightColors, typography, fontFamily, spacing, effects, animations };
