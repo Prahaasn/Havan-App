@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
-import { theme } from '../../theme';
-import { Card, Button } from '../../components/common';
+import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity } from 'react-native';
+import { Button } from '../../components/common';
+import Icon from '../../components/common/Icon';
 import { useAuthStore } from '../../store';
 
 const ProfileScreen = () => {
@@ -16,7 +16,7 @@ const ProfileScreen = () => {
         <Text style={styles.title}>Profile</Text>
 
         {/* Profile Header */}
-        <Card style={styles.profileCard}>
+        <View style={styles.profileCard}>
           <View style={styles.avatar}>
             <Text style={styles.avatarText}>
               {user?.name?.charAt(0).toUpperCase() || '?'}
@@ -39,19 +39,28 @@ const ProfileScreen = () => {
               <Text style={styles.statLabel}>Day Streak</Text>
             </View>
           </View>
-        </Card>
+        </View>
 
         {/* Settings Section */}
         <Text style={styles.sectionTitle}>SETTINGS</Text>
-        <Card onPress={() => {}} style={styles.settingCard}>
+
+        <TouchableOpacity style={styles.settingRow}>
+          <Icon name="color-palette-outline" size={22} color="#000000" />
           <Text style={styles.settingText}>Style Preferences</Text>
-        </Card>
-        <Card onPress={() => {}} style={styles.settingCard}>
+          <Icon name="chevron-forward" size={20} color="#8E8E93" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.settingRow}>
+          <Icon name="notifications-outline" size={22} color="#000000" />
           <Text style={styles.settingText}>Notifications</Text>
-        </Card>
-        <Card onPress={() => {}} style={styles.settingCard}>
-          <Text style={styles.settingText}>Dark Mode</Text>
-        </Card>
+          <Icon name="chevron-forward" size={20} color="#8E8E93" />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.settingRow}>
+          <Icon name="help-circle-outline" size={22} color="#000000" />
+          <Text style={styles.settingText}>Help & Support</Text>
+          <Icon name="chevron-forward" size={20} color="#8E8E93" />
+        </TouchableOpacity>
 
         {/* Account Section */}
         <Text style={styles.sectionTitle}>ACCOUNT</Text>
@@ -72,44 +81,49 @@ const ProfileScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: '#FFFFFF',
   },
   scrollContent: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingTop: theme.spacing.lg,
+    paddingHorizontal: 16,
+    paddingTop: 16,
   },
   title: {
-    ...theme.typography.title1,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.xl,
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#000000',
+    marginBottom: 24,
   },
   profileCard: {
     alignItems: 'center',
-    paddingVertical: theme.spacing.xl,
-    marginBottom: theme.spacing.sectionGap,
+    paddingVertical: 24,
+    backgroundColor: '#F5F5F7',
+    borderRadius: 16,
+    marginBottom: 32,
   },
   avatar: {
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: theme.colors.accent.primary,
+    backgroundColor: '#007AFF',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: theme.spacing.md,
+    marginBottom: 12,
   },
   avatarText: {
-    ...theme.typography.display,
-    color: theme.colors.text.primary,
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
   name: {
-    ...theme.typography.title2,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.xs,
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#000000',
+    marginBottom: 4,
   },
   email: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
-    marginBottom: theme.spacing.xl,
+    fontSize: 16,
+    color: '#6B6B7B',
+    marginBottom: 24,
   },
   statsContainer: {
     flexDirection: 'row',
@@ -120,27 +134,35 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   statValue: {
-    ...theme.typography.title2,
-    color: theme.colors.accent.primary,
-    marginBottom: theme.spacing.xs,
+    fontSize: 22,
+    fontWeight: '600',
+    color: '#007AFF',
+    marginBottom: 4,
   },
   statLabel: {
-    ...theme.typography.caption,
-    color: theme.colors.text.tertiary,
+    fontSize: 13,
+    color: '#8E8E93',
   },
   sectionTitle: {
-    ...theme.typography.small,
-    color: theme.colors.accent.primary,
-    fontWeight: '700',
-    letterSpacing: 1,
-    marginBottom: theme.spacing.md,
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#8E8E93',
+    letterSpacing: 0.5,
+    marginBottom: 12,
+    marginTop: 8,
   },
-  settingCard: {
-    marginBottom: theme.spacing.md,
+  settingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E5EA',
+    gap: 12,
   },
   settingText: {
-    ...theme.typography.headline,
-    color: theme.colors.text.primary,
+    flex: 1,
+    fontSize: 17,
+    color: '#000000',
   },
 });
 

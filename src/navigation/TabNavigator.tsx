@@ -4,14 +4,11 @@ import { StyleSheet } from 'react-native';
 import { theme } from '../theme';
 import { TabParamList } from './types';
 import Icon from '../components/common/Icon';
-import { ICON_NAMES } from '../constants/icons';
 
-// Import screen stacks
+// Import screen stacks - only 4 tabs now
 import HomeScreen from '../screens/home/HomeScreen';
 import WardrobeStackNavigator from './WardrobeStack';
-import StylesScreen from '../screens/styles/StylesScreen';
 import OutfitsScreen from '../screens/outfits/OutfitsScreen';
-import CalendarScreen from '../screens/calendar/CalendarScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
 
 const Tab = createBottomTabNavigator<TabParamList>();
@@ -22,8 +19,8 @@ const TabNavigator = () => {
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: theme.colors.accent.primary,
-        tabBarInactiveTintColor: theme.colors.text.tertiary,
+        tabBarActiveTintColor: '#007AFF',
+        tabBarInactiveTintColor: '#8E8E93',
         tabBarLabelStyle: styles.tabLabel,
         tabBarItemStyle: styles.tabItem,
       }}
@@ -34,7 +31,7 @@ const TabNavigator = () => {
         options={{
           tabBarLabel: 'Home',
           tabBarIcon: ({ color, size }) => (
-            <Icon name={ICON_NAMES.NAV_HOME} size={size} color={color} />
+            <Icon name="home-outline" size={size} color={color} />
           ),
         }}
       />
@@ -44,17 +41,7 @@ const TabNavigator = () => {
         options={{
           tabBarLabel: 'Wardrobe',
           tabBarIcon: ({ color, size }) => (
-            <Icon name={ICON_NAMES.NAV_WARDROBE} size={size} color={color} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="StylesTab"
-        component={StylesScreen}
-        options={{
-          tabBarLabel: 'Styles',
-          tabBarIcon: ({ color, size }) => (
-            <Icon name={ICON_NAMES.NAV_STYLES} size={size} color={color} />
+            <Icon name="shirt-outline" size={size} color={color} />
           ),
         }}
       />
@@ -64,17 +51,7 @@ const TabNavigator = () => {
         options={{
           tabBarLabel: 'Outfits',
           tabBarIcon: ({ color, size }) => (
-            <Icon name={ICON_NAMES.NAV_OUTFITS} size={size} color={color} />
-          ),
-        }}
-      />
-      <Tab.Screen
-        name="CalendarTab"
-        component={CalendarScreen}
-        options={{
-          tabBarLabel: 'Calendar',
-          tabBarIcon: ({ color, size }) => (
-            <Icon name={ICON_NAMES.NAV_CALENDAR} size={size} color={color} />
+            <Icon name="sparkles-outline" size={size} color={color} />
           ),
         }}
       />
@@ -84,7 +61,7 @@ const TabNavigator = () => {
         options={{
           tabBarLabel: 'Profile',
           tabBarIcon: ({ color, size }) => (
-            <Icon name={ICON_NAMES.NAV_PROFILE} size={size} color={color} />
+            <Icon name="person-outline" size={size} color={color} />
           ),
         }}
       />
@@ -92,28 +69,22 @@ const TabNavigator = () => {
   );
 };
 
+// Clean iOS-style tab bar
 const styles = StyleSheet.create({
   tabBar: {
-    position: 'absolute',
-    bottom: theme.spacing.lg,
-    left: theme.spacing.screenPadding,
-    right: theme.spacing.screenPadding,
-    backgroundColor: theme.colors.background.card,
-    borderRadius: theme.spacing.radiusLg,
-    borderTopWidth: 0,
-    ...theme.effects.shadow.medium,
-    paddingBottom: theme.spacing.sm,
-    paddingTop: theme.spacing.sm,
-    height: 65,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: 1,
+    borderTopColor: '#E5E5EA',
+    paddingBottom: 4,
+    paddingTop: 8,
+    height: 85,
   },
   tabLabel: {
-    ...theme.typography.small,
-    marginTop: -4,
+    fontSize: 10,
+    fontWeight: '500',
   },
   tabItem: {
-    paddingVertical: theme.spacing.xs,
+    paddingTop: 4,
   },
 });
 

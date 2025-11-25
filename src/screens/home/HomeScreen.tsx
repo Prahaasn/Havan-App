@@ -9,10 +9,8 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { theme } from '../../theme';
-import { Card, Button } from '../../components/common';
+import { Button } from '../../components/common';
 import Icon from '../../components/common/Icon';
-import { ICON_NAMES } from '../../constants/icons';
 import { useCalendarStore, useAuthStore, useOutfitStore } from '../../store';
 
 const HomeScreen = () => {
@@ -52,9 +50,9 @@ const HomeScreen = () => {
           <Text style={styles.date}>{getFormattedDate()}</Text>
         </View>
 
-        {/* Today's Fit Card */}
-        <Card variant="glow" style={styles.todayCard}>
-          <Text style={styles.sectionTitle}>TODAY'S FIT</Text>
+        {/* Today's Outfit Card */}
+        <View style={styles.todayCard}>
+          <Text style={styles.sectionLabel}>TODAY'S OUTFIT</Text>
           {todaysOutfit ? (
             <View style={styles.outfitPreview}>
               {/* Outfit Items Row */}
@@ -70,7 +68,7 @@ const HomeScreen = () => {
                     />
                   ) : (
                     <View style={styles.itemPlaceholder}>
-                      <Icon name={ICON_NAMES.SHIRT} size="lg" color={theme.colors.text.tertiary} />
+                      <Icon name="shirt-outline" size={28} color="#8E8E93" />
                     </View>
                   )}
                   <Text style={styles.itemLabel}>Top</Text>
@@ -87,7 +85,7 @@ const HomeScreen = () => {
                     />
                   ) : (
                     <View style={styles.itemPlaceholder}>
-                      <Icon name={ICON_NAMES.PANTS} size="lg" color={theme.colors.text.tertiary} />
+                      <Icon name="layers-outline" size={28} color="#8E8E93" />
                     </View>
                   )}
                   <Text style={styles.itemLabel}>Bottom</Text>
@@ -104,18 +102,17 @@ const HomeScreen = () => {
                     />
                   ) : (
                     <View style={styles.itemPlaceholder}>
-                      <Icon name={ICON_NAMES.SHOES} size="lg" color={theme.colors.text.tertiary} />
+                      <Icon name="footsteps-outline" size={28} color="#8E8E93" />
                     </View>
                   )}
                   <Text style={styles.itemLabel}>Shoes</Text>
                 </View>
               </View>
 
-              {/* Outfit Info */}
-              <View style={styles.outfitInfo}>
-                <Text style={styles.outfitStyle}>{todaysOutfit.style || 'Casual'}</Text>
-                <Text style={styles.outfitOccasion}>
-                  {todaysOutfit.occasion || 'Everyday'}
+              {/* Outfit Tags */}
+              <View style={styles.outfitTags}>
+                <Text style={styles.outfitTagText}>
+                  {todaysOutfit.style || 'Casual'} • {todaysOutfit.occasion || 'Everyday'}
                 </Text>
               </View>
 
@@ -139,99 +136,63 @@ const HomeScreen = () => {
             </View>
           ) : (
             <View style={styles.emptyState}>
-              <Icon
-                name={ICON_NAMES.EMPTY_OUTFITS}
-                size="xxl"
-                color={theme.colors.text.tertiary}
-              />
+              <Icon name="sparkles-outline" size={48} color="#8E8E93" />
               <Text style={styles.emptyText}>No outfit planned for today</Text>
               <Button
                 title="Generate Outfit"
                 onPress={() => navigation.navigate('OutfitsTab' as never)}
                 variant="primary"
                 size="medium"
-                style={{ marginTop: theme.spacing.md }}
+                style={{ marginTop: 16 }}
               />
             </View>
           )}
-        </Card>
+        </View>
 
         {/* Quick Actions */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>QUICK ACTIONS</Text>
+          <Text style={styles.sectionLabel}>QUICK ACTIONS</Text>
 
           <TouchableOpacity
             style={styles.quickAction}
             onPress={() => navigation.navigate('WardrobeTab' as never, { screen: 'Camera' })}
           >
-            <View style={styles.quickActionIcon}>
-              <Icon name={ICON_NAMES.CAMERA} size="md" color={theme.colors.accent.primary} />
-            </View>
             <Text style={styles.quickActionText}>Add Item</Text>
-            <Icon
-              name={ICON_NAMES.CHEVRON_FORWARD}
-              size="sm"
-              color={theme.colors.text.tertiary}
-            />
+            <Icon name="chevron-forward" size={20} color="#8E8E93" />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.quickAction}
             onPress={() => navigation.navigate('OutfitsTab' as never)}
           >
-            <View style={styles.quickActionIcon}>
-              <Icon name={ICON_NAMES.AI_MAGIC} size="md" color={theme.colors.accent.primary} />
-            </View>
-            <Text style={styles.quickActionText}>Generate Outfit</Text>
-            <Icon
-              name={ICON_NAMES.CHEVRON_FORWARD}
-              size="sm"
-              color={theme.colors.text.tertiary}
-            />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.quickAction}
-            onPress={() => navigation.navigate('CalendarTab' as never)}
-          >
-            <View style={styles.quickActionIcon}>
-              <Icon name={ICON_NAMES.CALENDAR} size="md" color={theme.colors.accent.primary} />
-            </View>
-            <Text style={styles.quickActionText}>Plan Week</Text>
-            <Icon
-              name={ICON_NAMES.CHEVRON_FORWARD}
-              size="sm"
-              color={theme.colors.text.tertiary}
-            />
+            <Text style={styles.quickActionText}>Plan This Week</Text>
+            <Icon name="chevron-forward" size={20} color="#8E8E93" />
           </TouchableOpacity>
         </View>
 
         {/* This Week */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>THIS WEEK</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.weekScroll}>
+          <Text style={styles.sectionLabel}>THIS WEEK</Text>
+          <View style={styles.weekContainer}>
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => {
-              const isToday = index === new Date().getDay() - 1;
+              const isToday = index === (new Date().getDay() + 6) % 7;
               const hasOutfit = index < 3;
               return (
-                <View
-                  key={day}
-                  style={[styles.dayCard, isToday && styles.dayCardToday]}
-                >
+                <View key={day} style={styles.dayItem}>
                   <Text style={[styles.dayLabel, isToday && styles.dayLabelToday]}>
                     {day}
                   </Text>
                   <View
                     style={[
-                      styles.dayIndicator,
-                      hasOutfit && styles.dayIndicatorPlanned,
-                      isToday && styles.dayIndicatorToday,
+                      styles.dayDot,
+                      hasOutfit && styles.dayDotPlanned,
+                      isToday && styles.dayDotToday,
                     ]}
                   />
                 </View>
               );
             })}
-          </ScrollView>
+          </View>
         </View>
 
         {/* Bottom padding for tab bar */}
@@ -244,43 +205,50 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: '#FFFFFF',
   },
   scrollView: {
     flex: 1,
   },
   greetingSection: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingTop: theme.spacing.xl,
-    paddingBottom: theme.spacing.lg,
+    paddingHorizontal: 16,
+    paddingTop: 24,
+    paddingBottom: 16,
   },
   greeting: {
-    ...theme.typography.display,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.xs,
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#000000',
+    marginBottom: 4,
   },
   date: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
+    fontSize: 13,
+    color: '#8E8E93',
   },
   todayCard: {
-    marginHorizontal: theme.spacing.screenPadding,
-    marginBottom: theme.spacing.sectionGap,
+    marginHorizontal: 16,
+    marginBottom: 24,
+    padding: 16,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 2,
   },
-  sectionTitle: {
-    ...theme.typography.small,
-    color: theme.colors.accent.primary,
-    fontWeight: '700',
-    letterSpacing: 1,
-    marginBottom: theme.spacing.md,
+  sectionLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#8E8E93',
+    letterSpacing: 0.5,
+    marginBottom: 16,
   },
-  outfitPreview: {
-    paddingVertical: theme.spacing.md,
-  },
+  outfitPreview: {},
   outfitItems: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    marginBottom: theme.spacing.lg,
+    marginBottom: 16,
   },
   outfitItem: {
     alignItems: 'center',
@@ -288,120 +256,89 @@ const styles = StyleSheet.create({
   itemImage: {
     width: 80,
     height: 80,
-    borderRadius: theme.spacing.radiusMd,
-    backgroundColor: theme.colors.background.tertiary,
+    borderRadius: 8,
+    backgroundColor: '#F5F5F7',
   },
   itemPlaceholder: {
     width: 80,
     height: 80,
-    borderRadius: theme.spacing.radiusMd,
-    backgroundColor: theme.colors.background.tertiary,
+    borderRadius: 8,
+    backgroundColor: '#F5F5F7',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-    borderStyle: 'dashed',
   },
   itemLabel: {
-    ...theme.typography.caption,
-    color: theme.colors.text.secondary,
-    marginTop: theme.spacing.xs,
+    fontSize: 13,
+    color: '#6B6B7B',
+    marginTop: 8,
   },
-  outfitInfo: {
+  outfitTags: {
     alignItems: 'center',
-    marginBottom: theme.spacing.md,
+    marginBottom: 16,
   },
-  outfitStyle: {
-    ...theme.typography.title3,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.xs,
-  },
-  outfitOccasion: {
-    ...theme.typography.caption,
-    color: theme.colors.text.secondary,
+  outfitTagText: {
+    fontSize: 15,
+    color: '#6B6B7B',
   },
   actionButtons: {
     flexDirection: 'row',
     justifyContent: 'center',
-    gap: theme.spacing.md,
+    gap: 12,
   },
   outfitButton: {
     flex: 1,
   },
   emptyState: {
     alignItems: 'center',
-    paddingVertical: theme.spacing.xxl,
+    paddingVertical: 32,
   },
   emptyText: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
-    marginTop: theme.spacing.md,
+    fontSize: 16,
+    color: '#6B6B7B',
+    marginTop: 12,
   },
   section: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    marginBottom: theme.spacing.sectionGap,
+    paddingHorizontal: 16,
+    marginBottom: 24,
   },
   quickAction: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: theme.colors.background.card,
-    paddingVertical: theme.spacing.lg,
-    paddingHorizontal: theme.spacing.lg,
-    borderRadius: theme.spacing.radiusMd,
-    marginBottom: theme.spacing.md,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
-  },
-  quickActionIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: theme.spacing.radiusSm,
-    backgroundColor: `${theme.colors.accent.primary}15`,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: theme.spacing.md,
+    justifyContent: 'space-between',
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E5EA',
   },
   quickActionText: {
-    ...theme.typography.headline,
-    color: theme.colors.text.primary,
-    flex: 1,
+    fontSize: 17,
+    color: '#000000',
   },
-  weekScroll: {
-    marginHorizontal: -theme.spacing.screenPadding,
-    paddingHorizontal: theme.spacing.screenPadding,
+  weekContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
-  dayCard: {
+  dayItem: {
     alignItems: 'center',
-    marginRight: theme.spacing.lg,
-    paddingVertical: theme.spacing.sm,
-    paddingHorizontal: theme.spacing.md,
-    borderRadius: theme.spacing.radiusSm,
-  },
-  dayCardToday: {
-    backgroundColor: theme.colors.background.tertiary,
   },
   dayLabel: {
-    ...theme.typography.caption,
-    color: theme.colors.text.secondary,
-    marginBottom: theme.spacing.sm,
-    fontWeight: '600',
+    fontSize: 13,
+    color: '#6B6B7B',
+    marginBottom: 8,
+    fontWeight: '500',
   },
   dayLabelToday: {
-    color: theme.colors.accent.primary,
+    color: '#007AFF',
   },
-  dayIndicator: {
+  dayDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: theme.colors.background.tertiary,
-    borderWidth: 1,
-    borderColor: theme.colors.border,
+    backgroundColor: '#E5E5EA',
   },
-  dayIndicatorPlanned: {
-    backgroundColor: theme.colors.accent.primary,
-    borderColor: theme.colors.accent.primary,
+  dayDotPlanned: {
+    backgroundColor: '#007AFF',
   },
-  dayIndicatorToday: {
+  dayDotToday: {
     width: 10,
     height: 10,
     borderRadius: 5,

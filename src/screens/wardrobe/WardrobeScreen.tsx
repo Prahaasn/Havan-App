@@ -1,10 +1,8 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView, FlatList } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { theme } from '../../theme';
 import { Button, EmptyState, Chip } from '../../components/common';
 import Icon from '../../components/common/Icon';
-import { ICON_NAMES } from '../../constants/icons';
 import { useWardrobeStore } from '../../store';
 import ClothingCard from '../../components/wardrobe/ClothingCard';
 import { ClothingCategory } from '../../types';
@@ -25,7 +23,6 @@ const WardrobeScreen: React.FC<WardrobeScreenProps> = ({ navigation }) => {
     selectedCategory,
     setSelectedCategory,
     getFilteredItems,
-    getCategoryCount,
   } = useWardrobeStore();
 
   const filteredItems = getFilteredItems();
@@ -35,48 +32,41 @@ const WardrobeScreen: React.FC<WardrobeScreenProps> = ({ navigation }) => {
     { label: 'Tops', value: 'top' },
     { label: 'Bottoms', value: 'bottom' },
     { label: 'Shoes', value: 'shoes' },
-    { label: 'Outerwear', value: 'outerwear' },
   ];
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Wardrobe</Text>
-        <View style={styles.headerActions}>
-          <Button
-            title="Camera"
-            onPress={() => navigation.navigate('Camera')}
-            variant="secondary"
-            size="small"
-            icon={<Icon name={ICON_NAMES.CAMERA} size="sm" color={theme.colors.text.primary} />}
-            style={{ marginRight: theme.spacing.sm }}
-          />
-          <Button
-            title="Add"
-            onPress={() => navigation.navigate('AddItem')}
-            variant="primary"
-            size="small"
-            icon={<Icon name={ICON_NAMES.ADD} size="sm" color={theme.colors.text.primary} />}
-          />
-        </View>
+        <TouchableOpacity
+          style={styles.addButton}
+          onPress={() => navigation.navigate('Camera')}
+        >
+          <Icon name="add" size={24} color="#007AFF" />
+        </TouchableOpacity>
       </View>
 
       {/* Category Filter */}
       <View style={styles.filterContainer}>
-        <FlatList
-          horizontal
-          data={categories}
-          showsHorizontalScrollIndicator={false}
-          keyExtractor={(item) => item.value}
-          renderItem={({ item }) => (
-            <Chip
-              label={item.label}
-              selected={selectedCategory === item.value}
-              onPress={() => setSelectedCategory(item.value)}
-              style={{ marginRight: theme.spacing.sm }}
-            />
-          )}
-        />
+        {categories.map((item) => (
+          <TouchableOpacity
+            key={item.value}
+            style={[
+              styles.filterChip,
+              selectedCategory === item.value && styles.filterChipActive,
+            ]}
+            onPress={() => setSelectedCategory(item.value)}
+          >
+            <Text
+              style={[
+                styles.filterChipText,
+                selectedCategory === item.value && styles.filterChipTextActive,
+              ]}
+            >
+              {item.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
 
       {/* Items Grid */}
@@ -99,11 +89,11 @@ const WardrobeScreen: React.FC<WardrobeScreenProps> = ({ navigation }) => {
         />
       ) : (
         <EmptyState
-          icon={<Icon name={ICON_NAMES.EMPTY_WARDROBE} size="xxl" color={theme.colors.text.tertiary} />}
+          icon={<Icon name="shirt-outline" size={64} color="#8E8E93" />}
           title="No items yet"
           description="Start building your wardrobe by adding your first clothing item"
           actionLabel="Add First Item"
-          onActionPress={() => {}}
+          onActionPress={() => navigation.navigate('Camera')}
         />
       )}
     </SafeAreaView>
@@ -113,36 +103,61 @@ const WardrobeScreen: React.FC<WardrobeScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: '#FFFFFF',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingTop: theme.spacing.lg,
-    paddingBottom: theme.spacing.md,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 12,
   },
   title: {
-    ...theme.typography.title1,
-    color: theme.colors.text.primary,
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#000000',
   },
-  headerActions: {
-    flexDirection: 'row',
+  addButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#F5F5F7',
+    justifyContent: 'center',
     alignItems: 'center',
   },
   filterContainer: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingVertical: theme.spacing.md,
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    gap: 8,
+  },
+  filterChip: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: '#F5F5F7',
+  },
+  filterChipActive: {
+    backgroundColor: '#007AFF',
+  },
+  filterChipText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#6B6B7B',
+  },
+  filterChipTextActive: {
+    color: '#FFFFFF',
   },
   grid: {
-    paddingHorizontal: theme.spacing.screenPadding,
+    paddingHorizontal: 16,
   },
   row: {
     justifyContent: 'space-between',
   },
   itemContainer: {
     width: '48%',
+    marginBottom: 16,
   },
 });
 
