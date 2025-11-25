@@ -1,4 +1,34 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Haven - AI Wardrobe Optimizer
+
+> A futuristic React Native app for organizing your wardrobe, scanning clothing with AI, and generating daily outfit recommendations.
+
+**Target Audience:** Teen boys and young men (14-25)
+
+---
+
+## 📱 Features
+
+- 👕 **Wardrobe Management** - Digitally organize your clothing items
+- 📸 **AI Scanning** - Scan items with Google Vision API (planned)
+- 🎨 **Style Discovery** - Explore 6+ curated styles (Streetwear, Athleisure, etc.)
+- 👔 **Outfit Generation** - AI-powered daily outfit suggestions
+- 📅 **Calendar Planning** - Plan outfits for the week ahead
+- 📊 **Stats & Tracking** - See what you wear most/least
+
+## 🎨 Design
+
+Futuristic dark-mode-first UI with:
+- Glass morphism effects
+- Cyan-to-purple gradient accents
+- Smooth animations (Reanimated 2)
+- Haptic feedback
+- 60fps performance
+
+## 📚 Documentation
+
+For comprehensive documentation, architecture details, and setup instructions, see [docs/README.md](docs/README.md).
+
+---
 
 # Getting Started
 
