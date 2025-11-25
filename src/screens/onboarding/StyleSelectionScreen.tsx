@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import LinearGradient from 'react-native-linear-gradient';
-import { theme } from '../../theme';
-import { Button, Card } from '../../components/common';
-import Icon from '../../components/common/Icon';
-import { ICON_NAMES, IconName } from '../../constants/icons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { OnboardingStackParamList } from '../../navigation/types';
+import { Button } from '../../components/common';
+import Icon from '../../components/common/Icon';
 import { OutfitStyle } from '../../types';
 
 type StyleSelectionScreenProps = {
@@ -17,53 +14,47 @@ type StyleSelectionScreenProps = {
 interface StyleOption {
   id: OutfitStyle;
   name: string;
-  icon: IconName;
+  icon: string;
   description: string;
-  gradient: string[];
 }
 
+// Only 6 style options - keep it simple
 const styles_data: StyleOption[] = [
   {
     id: 'casual',
     name: 'Casual',
-    icon: ICON_NAMES.STYLE_CASUAL,
+    icon: 'shirt-outline',
     description: 'Everyday comfort: tees, jeans, sneakers',
-    gradient: ['#007AFF', '#0051D5'],
   },
   {
     id: 'streetwear',
     name: 'Streetwear',
-    icon: ICON_NAMES.STYLE_STREETWEAR,
+    icon: 'flame-outline',
     description: 'Urban style: hoodies, joggers, high-tops',
-    gradient: ['#FF3B5C', '#FF6B85'],
   },
   {
     id: 'athleisure',
     name: 'Athleisure',
-    icon: ICON_NAMES.STYLE_ATHLEISURE,
+    icon: 'flash-outline',
     description: 'Athletic wear: tech fabrics, trainers',
-    gradient: ['#00FF85', '#00D4A0'],
   },
   {
     id: 'smart-casual',
     name: 'Smart Casual',
-    icon: ICON_NAMES.STYLE_SMART_CASUAL,
+    icon: 'briefcase-outline',
     description: 'Elevated basics: chinos, button-ups',
-    gradient: ['#7B61FF', '#5E45FF'],
   },
   {
     id: 'skate',
     name: 'Skate',
-    icon: ICON_NAMES.STYLE_SKATE,
+    icon: 'bicycle-outline',
     description: 'Skate culture: graphic tees, loose fits',
-    gradient: ['#FFB800', '#FF9500'],
   },
   {
     id: 'minimal',
     name: 'Minimal',
-    icon: ICON_NAMES.STYLE_MINIMAL,
+    icon: 'square-outline',
     description: 'Clean & simple: monochrome basics',
-    gradient: ['#6B6B7B', '#A0A0B0'],
   },
 ];
 
@@ -82,8 +73,7 @@ const StyleSelectionScreen: React.FC<StyleSelectionScreenProps> = ({ navigation 
   };
 
   const handleContinue = () => {
-    // TODO: Save selected styles to onboarding data store
-    navigation.navigate('ColorPreference');
+    navigation.navigate('SignUp');
   };
 
   const canContinue = selectedStyles.length >= 1;
@@ -92,13 +82,12 @@ const StyleSelectionScreen: React.FC<StyleSelectionScreenProps> = ({ navigation 
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backButton}>←</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <Icon name="chevron-back" size={28} color="#000000" />
         </TouchableOpacity>
         <View style={styles.progressContainer}>
+          <View style={styles.progressDot} />
           <View style={[styles.progressDot, styles.progressDotActive]} />
-          <View style={styles.progressDot} />
-          <View style={styles.progressDot} />
           <View style={styles.progressDot} />
         </View>
         <View style={{ width: 32 }} />
@@ -110,7 +99,7 @@ const StyleSelectionScreen: React.FC<StyleSelectionScreenProps> = ({ navigation 
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
-        <Text style={styles.title}>What's your vibe?</Text>
+        <Text style={styles.title}>What's your style?</Text>
         <Text style={styles.subtitle}>
           Pick 1-3 styles that match your personality
         </Text>
@@ -123,43 +112,28 @@ const StyleSelectionScreen: React.FC<StyleSelectionScreenProps> = ({ navigation 
               <TouchableOpacity
                 key={style.id}
                 onPress={() => toggleStyle(style.id)}
-                activeOpacity={0.8}
-                style={styles.styleCardContainer}
+                activeOpacity={0.7}
+                style={[
+                  styles.styleCard,
+                  isSelected && styles.styleCardSelected,
+                ]}
               >
-                <View
-                  style={[
-                    styles.styleCard,
-                    isSelected && styles.styleCardSelected,
-                  ]}
-                >
-                  {isSelected && (
-                    <LinearGradient
-                      colors={style.gradient}
-                      style={StyleSheet.absoluteFill}
-                    />
-                  )}
-                  <View style={styles.styleIconContainer}>
-                    <Icon
-                      name={style.icon}
-                      size="lg"
-                      color={isSelected ? theme.colors.text.primary : theme.colors.accent.primary}
-                    />
-                  </View>
-                  <Text style={styles.styleName}>{style.name}</Text>
-                  <Text
-                    style={[
-                      styles.styleDescription,
-                      isSelected && styles.styleDescriptionSelected,
-                    ]}
-                  >
-                    {style.description}
-                  </Text>
-                  {isSelected && (
-                    <View style={styles.checkmark}>
-                      <Icon name={ICON_NAMES.CHECKMARK} size={20} color={theme.colors.accent.primary} />
-                    </View>
-                  )}
+                <View style={[styles.iconContainer, isSelected && styles.iconContainerSelected]}>
+                  <Icon
+                    name={style.icon}
+                    size={28}
+                    color={isSelected ? '#FFFFFF' : '#007AFF'}
+                  />
                 </View>
+                <View style={styles.styleInfo}>
+                  <Text style={styles.styleName}>{style.name}</Text>
+                  <Text style={styles.styleDescription}>{style.description}</Text>
+                </View>
+                {isSelected && (
+                  <View style={styles.checkmark}>
+                    <Icon name="checkmark" size={18} color="#FFFFFF" />
+                  </View>
+                )}
               </TouchableOpacity>
             );
           })}
@@ -187,114 +161,112 @@ const StyleSelectionScreen: React.FC<StyleSelectionScreenProps> = ({ navigation 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: '#FFFFFF',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingVertical: theme.spacing.md,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   backButton: {
-    fontSize: 32,
-    color: theme.colors.text.primary,
     width: 32,
+    height: 32,
+    justifyContent: 'center',
   },
   progressContainer: {
     flexDirection: 'row',
-    gap: theme.spacing.sm,
+    gap: 8,
   },
   progressDot: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: theme.colors.background.tertiary,
+    backgroundColor: '#E5E5EA',
   },
   progressDotActive: {
-    backgroundColor: theme.colors.accent.primary,
+    backgroundColor: '#007AFF',
   },
   content: {
     flex: 1,
   },
   contentContainer: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingBottom: theme.spacing.xxxl,
+    paddingHorizontal: 16,
+    paddingBottom: 24,
   },
   title: {
-    ...theme.typography.display,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.sm,
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#000000',
+    marginBottom: 8,
   },
   subtitle: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
-    marginBottom: theme.spacing.xl,
+    fontSize: 17,
+    color: '#6B6B7B',
+    marginBottom: 24,
   },
   stylesGrid: {
-    gap: theme.spacing.md,
-  },
-  styleCardContainer: {
-    marginBottom: theme.spacing.md,
+    gap: 12,
   },
   styleCard: {
-    padding: theme.spacing.xl,
-    borderRadius: theme.spacing.radiusLg,
-    backgroundColor: theme.colors.background.card,
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 12,
+    backgroundColor: '#F5F5F7',
     borderWidth: 2,
-    borderColor: theme.colors.border,
-    overflow: 'hidden',
+    borderColor: 'transparent',
   },
   styleCardSelected: {
-    borderColor: 'transparent',
-    ...theme.effects.shadow.glow,
+    backgroundColor: '#E8F1FF',
+    borderColor: '#007AFF',
   },
-  styleIconContainer: {
-    marginBottom: theme.spacing.md,
+  iconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
   },
-  styleIcon: {
-    fontSize: 48,
+  iconContainerSelected: {
+    backgroundColor: '#007AFF',
+  },
+  styleInfo: {
+    flex: 1,
   },
   styleName: {
-    ...theme.typography.title3,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.xs,
+    fontSize: 17,
+    fontWeight: '600',
+    color: '#000000',
+    marginBottom: 4,
   },
   styleDescription: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
-  },
-  styleDescriptionSelected: {
-    color: theme.colors.text.primary,
+    fontSize: 14,
+    color: '#6B6B7B',
   },
   checkmark: {
-    position: 'absolute',
-    top: theme.spacing.md,
-    right: theme.spacing.md,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#007AFF',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  checkmarkText: {
-    color: theme.colors.text.primary,
-    fontSize: 18,
-    fontWeight: '700',
-  },
   bottomContainer: {
-    padding: theme.spacing.screenPadding,
-    paddingBottom: theme.spacing.xl,
-    backgroundColor: theme.colors.background.primary,
+    padding: 16,
+    paddingBottom: 24,
+    backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: theme.colors.border,
+    borderTopColor: '#E5E5EA',
   },
   selectedCount: {
-    ...theme.typography.caption,
-    color: theme.colors.text.tertiary,
+    fontSize: 13,
+    color: '#8E8E93',
     textAlign: 'center',
-    marginBottom: theme.spacing.md,
+    marginBottom: 12,
   },
 });
 

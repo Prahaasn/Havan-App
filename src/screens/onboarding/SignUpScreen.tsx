@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { theme } from '../../theme';
 import { Button, Input } from '../../components/common';
+import Icon from '../../components/common/Icon';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { OnboardingStackParamList } from '../../navigation/types';
 import { signUp } from '../../services/supabase';
@@ -63,12 +63,8 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
       }
 
       if (data?.user) {
-        // TODO: Save onboarding data to user profile
         setUser(data.user as any);
         setToken(data.session?.access_token || null);
-
-        // Navigation will automatically switch to Main tab navigator
-        // via the RootNavigator checking isLoggedIn
       }
     } catch (error: any) {
       Alert.alert('Error', error.message || 'Failed to sign up');
@@ -78,7 +74,6 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
   };
 
   const handleSignIn = () => {
-    // TODO: Navigate to sign in screen
     Alert.alert('Sign In', 'Sign in flow not implemented yet');
   };
 
@@ -86,9 +81,15 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Text style={styles.backButton}>←</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <Icon name="chevron-back" size={28} color="#000000" />
         </TouchableOpacity>
+        <View style={styles.progressContainer}>
+          <View style={styles.progressDot} />
+          <View style={styles.progressDot} />
+          <View style={[styles.progressDot, styles.progressDotActive]} />
+        </View>
+        <View style={{ width: 32 }} />
       </View>
 
       {/* Content */}
@@ -191,67 +192,84 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: '#FFFFFF',
   },
   header: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingVertical: theme.spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   backButton: {
-    fontSize: 32,
-    color: theme.colors.text.primary,
     width: 32,
+    height: 32,
+    justifyContent: 'center',
+  },
+  progressContainer: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  progressDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#E5E5EA',
+  },
+  progressDotActive: {
+    backgroundColor: '#007AFF',
   },
   content: {
     flex: 1,
   },
   contentContainer: {
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingBottom: theme.spacing.xxxl,
+    paddingHorizontal: 16,
+    paddingBottom: 32,
   },
   title: {
-    ...theme.typography.display,
-    color: theme.colors.text.primary,
-    marginBottom: theme.spacing.sm,
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#000000',
+    marginBottom: 8,
   },
   subtitle: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
-    marginBottom: theme.spacing.xxl,
+    fontSize: 17,
+    color: '#6B6B7B',
+    marginBottom: 32,
   },
   form: {
-    gap: theme.spacing.md,
+    gap: 16,
   },
   terms: {
-    ...theme.typography.caption,
-    color: theme.colors.text.tertiary,
+    fontSize: 13,
+    color: '#8E8E93',
     textAlign: 'center',
-    marginTop: theme.spacing.xl,
+    marginTop: 24,
     lineHeight: 18,
   },
   link: {
-    color: theme.colors.accent.primary,
+    color: '#007AFF',
     textDecorationLine: 'underline',
   },
   bottomContainer: {
-    padding: theme.spacing.screenPadding,
-    paddingBottom: theme.spacing.xl,
-    backgroundColor: theme.colors.background.primary,
+    padding: 16,
+    paddingBottom: 24,
+    backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: theme.colors.border,
+    borderTopColor: '#E5E5EA',
   },
   signInContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: theme.spacing.md,
+    marginTop: 16,
   },
   signInText: {
-    ...theme.typography.body,
-    color: theme.colors.text.secondary,
+    fontSize: 16,
+    color: '#6B6B7B',
   },
   signInLink: {
-    ...theme.typography.body,
-    color: theme.colors.accent.primary,
+    fontSize: 16,
+    color: '#007AFF',
     fontWeight: '600',
   },
 });

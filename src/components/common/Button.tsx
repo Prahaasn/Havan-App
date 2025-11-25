@@ -7,8 +7,6 @@ import {
   ViewStyle,
   TextStyle,
 } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
-import { theme } from '../../theme';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -51,7 +49,7 @@ const Button: React.FC<ButtonProps> = ({
 
   const getButtonStyle = (): ViewStyle => {
     const baseStyle: ViewStyle = {
-      borderRadius: theme.spacing.radiusMd,
+      borderRadius: 10,
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -61,40 +59,44 @@ const Button: React.FC<ButtonProps> = ({
     // Size styles
     const sizeStyles: Record<ButtonSize, ViewStyle> = {
       small: {
-        paddingHorizontal: theme.spacing.md,
-        paddingVertical: theme.spacing.sm,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
         height: 36,
       },
       medium: {
-        paddingHorizontal: theme.spacing.lg,
-        paddingVertical: theme.spacing.buttonPadding,
+        paddingHorizontal: 16,
+        paddingVertical: 12,
         height: 48,
       },
       large: {
-        paddingHorizontal: theme.spacing.xl,
-        paddingVertical: theme.spacing.lg,
+        paddingHorizontal: 24,
+        paddingVertical: 16,
         height: 56,
       },
     };
 
-    // Variant styles
+    // Variant styles - clean iOS look
     const variantStyles: Record<ButtonVariant, ViewStyle> = {
+      primary: {
+        backgroundColor: '#007AFF',
+      },
       secondary: {
-        backgroundColor: theme.colors.glass,
+        backgroundColor: '#F5F5F7',
         borderWidth: 1,
-        borderColor: theme.colors.border,
+        borderColor: '#E5E5EA',
       },
       ghost: {
         backgroundColor: 'transparent',
       },
-      danger: {},
-      primary: {},
+      danger: {
+        backgroundColor: '#FF3B30',
+      },
     };
 
     return {
       ...baseStyle,
       ...sizeStyles[size],
-      ...(variant !== 'primary' && variant !== 'danger' ? variantStyles[variant] : {}),
+      ...variantStyles[variant],
       ...(fullWidth && { width: '100%' }),
     };
   };
@@ -108,10 +110,10 @@ const Button: React.FC<ButtonProps> = ({
     // Size text styles
     const sizeTextStyles: Record<ButtonSize, TextStyle> = {
       small: {
-        fontSize: 13,
+        fontSize: 14,
       },
       medium: {
-        fontSize: 15,
+        fontSize: 16,
       },
       large: {
         fontSize: 17,
@@ -120,10 +122,10 @@ const Button: React.FC<ButtonProps> = ({
 
     // Variant text colors
     const variantTextColors: Record<ButtonVariant, string> = {
-      primary: theme.colors.text.primary,
-      secondary: theme.colors.text.primary,
-      ghost: theme.colors.accent.primary,
-      danger: theme.colors.text.primary,
+      primary: '#FFFFFF',
+      secondary: '#000000',
+      ghost: '#007AFF',
+      danger: '#FFFFFF',
     };
 
     return {
@@ -136,13 +138,16 @@ const Button: React.FC<ButtonProps> = ({
   const renderContent = () => (
     <>
       {loading ? (
-        <ActivityIndicator color={theme.colors.text.primary} size="small" />
+        <ActivityIndicator
+          color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#007AFF'}
+          size="small"
+        />
       ) : (
         <>
           {icon && iconPosition === 'left' && (
             <>{icon}</>
           )}
-          <Text style={[getTextStyle(), icon && { marginHorizontal: theme.spacing.sm }]}>
+          <Text style={[getTextStyle(), icon && { marginHorizontal: 8 }]}>
             {title}
           </Text>
           {icon && iconPosition === 'right' && (
@@ -153,38 +158,11 @@ const Button: React.FC<ButtonProps> = ({
     </>
   );
 
-  // For gradient buttons (primary and danger)
-  if (variant === 'primary' || variant === 'danger') {
-    const gradientColors =
-      variant === 'primary'
-        ? theme.colors.gradient.primary
-        : ['#FF3B5C', '#FF6B85'];
-
-    return (
-      <TouchableOpacity
-        onPress={handlePress}
-        disabled={disabled || loading}
-        activeOpacity={0.8}
-        style={[getButtonStyle(), style]}
-      >
-        <LinearGradient
-          colors={gradientColors}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={StyleSheet.absoluteFill}
-          {...(variant === 'primary' && theme.effects.shadow.glow)}
-        />
-        {renderContent()}
-      </TouchableOpacity>
-    );
-  }
-
-  // For non-gradient buttons
   return (
     <TouchableOpacity
       onPress={handlePress}
       disabled={disabled || loading}
-      activeOpacity={0.8}
+      activeOpacity={0.7}
       style={[getButtonStyle(), style]}
     >
       {renderContent()}

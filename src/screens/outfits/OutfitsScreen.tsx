@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, SafeAreaView, FlatList, TouchableOpacity, Alert } from 'react-native';
-import { theme } from '../../theme';
 import { Button, EmptyState } from '../../components/common';
 import Icon from '../../components/common/Icon';
-import { ICON_NAMES } from '../../constants/icons';
 import { useOutfitStore, useWardrobeStore } from '../../store';
 import OutfitCard from '../../components/outfits/OutfitCard';
 import OutfitGeneratorModal, {
@@ -22,7 +20,6 @@ const OutfitsScreen = () => {
   const outfits = activeTab === 'saved' ? savedOutfits : generatedOutfits;
 
   const handleOpenGenerator = () => {
-    // Check if user has enough items
     if (wardrobeItems.length < 3) {
       Alert.alert(
         'Not Enough Items',
@@ -37,7 +34,6 @@ const OutfitsScreen = () => {
   const handleGenerate = async (filters: GeneratorFilters) => {
     setIsGenerating(true);
 
-    // Simulate AI processing time
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     try {
@@ -46,7 +42,7 @@ const OutfitsScreen = () => {
       if (outfit) {
         addGeneratedOutfit(outfit);
         setModalVisible(false);
-        setActiveTab('generated'); // Switch to generated tab to show the new outfit
+        setActiveTab('generated');
         Alert.alert('Success!', `Created "${outfit.name}"`, [{ text: 'OK' }]);
       } else {
         Alert.alert(
@@ -68,13 +64,10 @@ const OutfitsScreen = () => {
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Outfits</Text>
-        <Button
-          title="Generate"
-          onPress={handleOpenGenerator}
-          variant="primary"
-          size="small"
-          icon={<Icon name={ICON_NAMES.AI_MAGIC} size="sm" color={theme.colors.text.primary} />}
-        />
+        <TouchableOpacity style={styles.generateButton} onPress={handleOpenGenerator}>
+          <Icon name="sparkles-outline" size={20} color="#FFFFFF" />
+          <Text style={styles.generateButtonText}>Generate</Text>
+        </TouchableOpacity>
       </View>
 
       {/* Tabs */}
@@ -110,7 +103,7 @@ const OutfitsScreen = () => {
         />
       ) : (
         <EmptyState
-          icon={<Icon name={ICON_NAMES.EMPTY_OUTFITS} size="xxl" color={theme.colors.text.tertiary} />}
+          icon={<Icon name="sparkles-outline" size={64} color="#8E8E93" />}
           title="No outfits yet"
           description={
             activeTab === 'saved'
@@ -122,7 +115,6 @@ const OutfitsScreen = () => {
         />
       )}
 
-      {/* Outfit Generator Modal */}
       <OutfitGeneratorModal
         visible={modalVisible}
         onClose={() => setModalVisible(false)}
@@ -136,44 +128,60 @@ const OutfitsScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: theme.colors.background.primary,
+    backgroundColor: '#FFFFFF',
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: theme.spacing.screenPadding,
-    paddingTop: theme.spacing.lg,
-    paddingBottom: theme.spacing.md,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 12,
   },
   title: {
-    ...theme.typography.title1,
-    color: theme.colors.text.primary,
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#000000',
+  },
+  generateButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#007AFF',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    gap: 6,
+  },
+  generateButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#FFFFFF',
   },
   tabsContainer: {
     flexDirection: 'row',
-    paddingHorizontal: theme.spacing.screenPadding,
-    marginBottom: theme.spacing.lg,
+    paddingHorizontal: 16,
+    marginBottom: 16,
   },
   tab: {
     flex: 1,
-    paddingVertical: theme.spacing.md,
+    paddingVertical: 12,
     alignItems: 'center',
     borderBottomWidth: 2,
-    borderBottomColor: 'transparent',
+    borderBottomColor: '#E5E5EA',
   },
   tabActive: {
-    borderBottomColor: theme.colors.accent.primary,
+    borderBottomColor: '#007AFF',
   },
   tabText: {
-    ...theme.typography.headline,
-    color: theme.colors.text.tertiary,
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#8E8E93',
   },
   tabTextActive: {
-    color: theme.colors.accent.primary,
+    color: '#007AFF',
   },
   list: {
-    paddingHorizontal: theme.spacing.screenPadding,
+    paddingHorizontal: 16,
   },
 });
 

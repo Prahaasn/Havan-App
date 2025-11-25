@@ -37,34 +37,34 @@ export const colors = {
   overlay: 'rgba(0,0,0,0.7)',
 };
 
-// Light mode alternative
+// Light mode - clean modern iOS style
 export const lightColors = {
   background: {
     primary: '#FFFFFF',
     secondary: '#F5F5F7',
-    tertiary: '#EBEBF0',
+    tertiary: '#E5E5EA',
     card: '#FFFFFF',
   },
   text: {
     primary: '#000000',
     secondary: '#6B6B7B',
-    tertiary: '#A0A0B0',
+    tertiary: '#8E8E93',
     inverse: '#FFFFFF',
   },
   accent: {
-    primary: '#007AFF',      // iOS blue for light mode
-    secondary: '#5856D6',
-    success: '#34C759',
-    warning: '#FF9500',
-    error: '#FF3B30',
+    primary: '#007AFF',      // iOS blue
+    secondary: '#5856D6',    // Purple
+    success: '#34C759',      // Green
+    warning: '#FF9500',      // Orange
+    error: '#FF3B30',        // Red
   },
   gradient: {
     primary: ['#007AFF', '#5856D6'],
     success: ['#34C759', '#007AFF'],
-    card: ['rgba(255,255,255,0.8)', 'rgba(255,255,255,0.4)'],
+    card: ['#FFFFFF', '#F5F5F7'],
   },
-  glass: 'rgba(0,0,0,0.05)',
-  border: 'rgba(0,0,0,0.1)',
+  glass: 'rgba(0,0,0,0.02)',
+  border: '#E5E5EA',
   overlay: 'rgba(0,0,0,0.4)',
 };
 

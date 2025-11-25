@@ -7,13 +7,11 @@ export type RootStackParamList = {
   Main: NavigatorScreenParams<TabParamList>;
 };
 
-// Tab Navigator
+// Tab Navigator - 4 tabs only (clean, simple)
 export type TabParamList = {
   HomeTab: NavigatorScreenParams<HomeStackParamList>;
   WardrobeTab: NavigatorScreenParams<WardrobeStackParamList>;
-  StylesTab: NavigatorScreenParams<StylesStackParamList>;
   OutfitsTab: NavigatorScreenParams<OutfitsStackParamList>;
-  CalendarTab: NavigatorScreenParams<CalendarStackParamList>;
   ProfileTab: NavigatorScreenParams<ProfileStackParamList>;
 };
 
@@ -36,14 +34,6 @@ export type WardrobeStackParamList = {
   };
 };
 
-// Styles Stack
-export type StylesStackParamList = {
-  Styles: undefined;
-  StyleDetail: {
-    style: OutfitStyle;
-  };
-};
-
 // Outfits Stack
 export type OutfitsStackParamList = {
   Outfits: undefined;
@@ -53,23 +43,15 @@ export type OutfitsStackParamList = {
   OutfitGenerator: undefined;
 };
 
-// Calendar Stack
-export type CalendarStackParamList = {
-  Calendar: undefined;
-};
-
 // Profile Stack
 export type ProfileStackParamList = {
   Profile: undefined;
   Settings: undefined;
 };
 
-// Onboarding Stack
+// Onboarding Stack - simplified to 3 screens only
 export type OnboardingStackParamList = {
   Welcome: undefined;
   StyleSelection: undefined;
-  ColorPreference: undefined;
-  BodyType: undefined;
-  Goals: undefined;
   SignUp: undefined;
 };

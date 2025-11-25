@@ -8,15 +8,13 @@ import TabNavigator from './TabNavigator';
 import {
   WelcomeScreen,
   StyleSelectionScreen,
-  ColorPreferenceScreen,
-  BodyTypeScreen,
-  GoalsScreen,
   SignUpScreen,
 } from '../screens/onboarding';
 
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 const OnboardingStack = createNativeStackNavigator<OnboardingStackParamList>();
 
+// Simplified onboarding: Welcome → Styles → SignUp (3 screens only)
 const OnboardingNavigator = () => {
   return (
     <OnboardingStack.Navigator
@@ -27,9 +25,6 @@ const OnboardingNavigator = () => {
     >
       <OnboardingStack.Screen name="Welcome" component={WelcomeScreen} />
       <OnboardingStack.Screen name="StyleSelection" component={StyleSelectionScreen} />
-      <OnboardingStack.Screen name="ColorPreference" component={ColorPreferenceScreen} />
-      <OnboardingStack.Screen name="BodyType" component={BodyTypeScreen} />
-      <OnboardingStack.Screen name="Goals" component={GoalsScreen} />
       <OnboardingStack.Screen name="SignUp" component={SignUpScreen} />
     </OnboardingStack.Navigator>
   );
